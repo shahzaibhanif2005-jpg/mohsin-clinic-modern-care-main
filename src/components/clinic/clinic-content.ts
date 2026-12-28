@@ -17,15 +17,21 @@ export const clinicInfo = {
   consultationFee: 300,
 } as const;
 
+export const clinicHeroContent = {
+  tagline: "Better Health. Less Pain. Better Living.",
+  introduction:
+    "Personalized medical care for family health and pain management, guided by clinical expertise and an individual approach to every patient.",
+} as const;
+
 export const clinicChannels = [
   {
-    id: "google-maps",
-    name: "Google Maps",
-    description: "Find our clinic and get directions.",
-    url: clinicInfo.googleMapsUrl,
-    action: "Get Directions",
-    logo: "/images/social/google-maps.svg",
-    logoAlt: "Google Maps logo",
+    id: "instagram",
+    name: "Instagram",
+    description: "Follow our Instagram profile for clinic updates and healthcare-related content.",
+    url: clinicInfo.instagramUrl,
+    action: "Visit Profile",
+    logo: "/images/social/instagram.svg",
+    logoAlt: "Instagram logo",
   },
   {
     id: "facebook",
@@ -39,31 +45,23 @@ export const clinicChannels = [
   {
     id: "whatsapp-channel",
     name: "WhatsApp Channel",
-    description: "Follow our WhatsApp channel for health information, announcements and updates.",
+    description:
+      "Follow our WhatsApp channel for health information, announcements and clinic updates.",
     url: "https://whatsapp.com/channel/0029VbDcFZuDJ6GwrU33mG2S",
     action: "Follow Channel",
     logo: "/images/social/whatsapp.svg",
     logoAlt: "WhatsApp logo",
   },
-  {
-    id: "instagram",
-    name: "Instagram",
-    description: "Follow our Instagram profile for updates and healthcare-related content.",
-    url: clinicInfo.instagramUrl,
-    action: "Visit Profile",
-    logo: "/images/social/instagram.svg",
-    logoAlt: "Instagram logo",
-  },
 ] as const;
 
 export const clinicSchedule = [
-  { day: "Monday", time: "4:00 PM – 8:00 PM", open: true },
-  { day: "Tuesday", time: "4:00 PM – 8:00 PM", open: true },
-  { day: "Wednesday", time: "4:00 PM – 8:00 PM", open: true },
-  { day: "Thursday", time: "Closed", open: false },
-  { day: "Friday", time: "4:00 PM – 8:00 PM", open: true },
-  { day: "Saturday", time: "4:00 PM – 8:00 PM", open: true },
-  { day: "Sunday", time: "Closed", open: false },
+  { day: "Monday", openMinutes: 16 * 60, closeMinutes: 20 * 60 },
+  { day: "Tuesday", openMinutes: 16 * 60, closeMinutes: 20 * 60 },
+  { day: "Wednesday", openMinutes: 16 * 60, closeMinutes: 20 * 60 },
+  { day: "Thursday", openMinutes: null, closeMinutes: null },
+  { day: "Friday", openMinutes: 16 * 60, closeMinutes: 20 * 60 },
+  { day: "Saturday", openMinutes: 16 * 60, closeMinutes: 20 * 60 },
+  { day: "Sunday", openMinutes: null, closeMinutes: null },
 ] as const;
 
 export const clinicServices = [
@@ -113,6 +111,16 @@ export const clinicServices = [
     image: "/images/services/general-wellness.jpg",
     imageAlt: "Doctor discussing healthy living with a patient",
   },
+  {
+    number: "06",
+    title: "Migraine and Headache Management",
+    description:
+      "Professional medical consultation and individualized assessment for migraine, recurring headaches and related concerns, with appropriate management guidance.",
+    examples:
+      "Personalized care focused on understanding headache symptoms and supporting better day-to-day well-being.",
+    image: "/images/services/migraine-headache-management.png",
+    imageAlt: "Person experiencing head pain beside a highlighted brain infographic",
+  },
 ] as const;
 
 export const healthTopics = [
@@ -133,8 +141,22 @@ export const healthTopics = [
 ] as const;
 
 export const telehealthSteps = [
-  "Contact the clinic through WhatsApp.",
-  "Discuss and agree on a suitable phone consultation time.",
-  "Attend the scheduled phone consultation and discuss relevant symptoms or medical reports.",
-  "Pay the consultation fee after the consultation.",
+  {
+    title: "Get in Touch",
+    description: "Contact the clinic to express your interest in a phone consultation.",
+  },
+  {
+    title: "Arrange a Convenient Time",
+    description: "Coordinate with the clinic to agree on a suitable time for your consultation.",
+  },
+  {
+    title: "Speak with the Doctor",
+    description:
+      "Attend your scheduled phone consultation, discuss your health concerns and share relevant medical reports where appropriate.",
+  },
+  {
+    title: "Receive Medical Guidance",
+    description:
+      "Receive medical advice and recommendations based on your consultation. Follow-up appointments can be arranged when necessary.",
+  },
 ] as const;

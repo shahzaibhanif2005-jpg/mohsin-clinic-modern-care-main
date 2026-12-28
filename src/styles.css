@@ -309,9 +309,9 @@
 .clinic-hero-grid {
   display: grid;
   min-height: 39rem;
-  grid-template-columns: minmax(0, 1fr) minmax(20rem, 0.86fr);
+  grid-template-columns: minmax(0, 1.08fr) minmax(23rem, 0.92fr);
   align-items: center;
-  gap: clamp(3rem, 8vw, 7rem);
+  gap: clamp(2.5rem, 5vw, 5rem);
   padding-block: 4.5rem 5.7rem;
 }
 
@@ -345,7 +345,7 @@
 
 .clinic-hero h1 {
   max-width: 39rem;
-  font-size: clamp(3.35rem, 6vw, 5.75rem);
+  font-size: clamp(3.35rem, 5.5vw, 5.4rem);
   line-height: 0.99;
 }
 
@@ -385,139 +385,19 @@
   color: var(--clinic-teal);
 }
 
-.clinic-hero-note {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.65rem;
-  max-width: 25rem;
-  margin-top: 2.25rem;
-  color: var(--muted-foreground);
-  font-size: 0.75rem;
-  line-height: 1.6;
-}
-
-.clinic-hero-note svg {
-  flex: 0 0 auto;
-  margin-top: 0.1rem;
-  color: var(--clinic-teal);
-}
-
 .clinic-hero-visual {
   position: relative;
   width: min(100%, 30rem);
   justify-self: end;
-  animation: clinic-rise 700ms ease both;
 }
 
 .clinic-hero-photo {
   display: block;
   width: 100%;
-  aspect-ratio: 0.83;
-  border-radius: 11rem 11rem 1.3rem 1.3rem;
+  aspect-ratio: 0.82;
+  border-radius: 1rem;
   object-fit: cover;
   object-position: center 38%;
-  background: var(--clinic-soft);
-}
-
-.clinic-photo-label {
-  position: absolute;
-  right: 1.2rem;
-  bottom: 1.2rem;
-  left: 1.2rem;
-  display: grid;
-  gap: 0.28rem;
-  padding: 1rem 1.15rem;
-  border: 1px solid color-mix(in oklab, white 62%, transparent);
-  border-radius: 0.8rem;
-  background: color-mix(in oklab, white 92%, transparent);
-  backdrop-filter: blur(12px);
-}
-
-.clinic-photo-label small,
-.clinic-photo-label span {
-  color: var(--muted-foreground);
-  font-size: 0.63rem;
-  font-weight: 700;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-}
-
-.clinic-photo-label strong {
-  color: var(--clinic-ink);
-  font-family: var(--font-display);
-  font-size: 1.55rem;
-  font-weight: 400;
-}
-
-.clinic-hours-float {
-  position: absolute;
-  top: 3.5rem;
-  left: -3.4rem;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.9rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: 0.75rem;
-  background: var(--card);
-  box-shadow: 0 14px 36px -25px var(--clinic-ink);
-}
-
-.clinic-hours-float > span {
-  display: grid;
-  width: 2.5rem;
-  aspect-ratio: 1;
-  place-items: center;
-  border-radius: 0.65rem;
-  background: var(--clinic-soft);
-  color: var(--clinic-teal);
-}
-
-.clinic-hours-float div {
-  display: grid;
-  gap: 0.12rem;
-  color: var(--clinic-ink);
-  font-size: 0.77rem;
-  font-weight: 700;
-}
-
-.clinic-hours-float small {
-  color: var(--muted-foreground);
-  font-size: 0.65rem;
-  font-weight: 500;
-}
-
-.clinic-hours-float a {
-  color: var(--clinic-teal);
-}
-
-.clinic-intro-band {
-  border-block: 1px solid var(--border);
-  background: var(--clinic-sand);
-}
-
-.clinic-intro-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-}
-
-.clinic-intro-item {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1.55rem 1.4rem;
-  color: var(--clinic-ink);
-  font-size: 0.88rem;
-  font-weight: 600;
-}
-
-.clinic-intro-item + .clinic-intro-item {
-  border-left: 1px solid var(--border);
-}
-
-.clinic-intro-item svg {
-  flex: 0 0 auto;
-  color: var(--clinic-teal);
 }
 
 .clinic-section-heading {
@@ -546,6 +426,47 @@
   grid-template-columns: 0.88fr 1.12fr;
   align-items: center;
   gap: clamp(3rem, 7vw, 6.5rem);
+}
+
+.clinic-about-qualifications {
+  margin: 0.55rem 0 0;
+  color: var(--clinic-teal);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.clinic-about-designations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.clinic-about-designations li {
+  padding: 0.42rem 0.7rem;
+  border: 1px solid color-mix(in oklab, var(--clinic-teal) 24%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--clinic-soft) 48%, var(--background));
+  color: var(--clinic-ink);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.clinic-about-bio {
+  margin-top: 1.25rem;
+  font-size: 0.94rem;
+  line-height: 1.75;
+}
+
+.clinic-about-bio p {
+  margin: 0;
+}
+
+.clinic-about-bio p + p {
+  margin-top: 0.8rem;
 }
 
 .clinic-about-art {
@@ -602,68 +523,6 @@
   gap: 0.7rem;
   color: var(--muted-foreground);
   font-size: 0.75rem;
-}
-
-.clinic-profile-card {
-  margin-top: 1.7rem;
-  padding: 1.4rem;
-  border: 1px solid var(--border);
-  border-radius: 0.8rem;
-  background: var(--card);
-}
-
-.clinic-profile-title {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-bottom: 1.1rem;
-  border-bottom: 1px solid var(--border);
-}
-
-.clinic-profile-title h3 {
-  margin: 0;
-  color: var(--clinic-ink);
-  font-family: var(--font-display);
-  font-size: 1.6rem;
-  font-weight: 400;
-}
-
-.clinic-profile-pill {
-  flex: 0 0 auto;
-  padding: 0.38rem 0.55rem;
-  border-radius: 999px;
-  background: var(--clinic-soft);
-  color: var(--clinic-teal);
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-}
-
-.clinic-profile-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  padding-top: 1.1rem;
-}
-
-.clinic-profile-item {
-  display: grid;
-  gap: 0.3rem;
-}
-
-.clinic-profile-item span {
-  color: var(--muted-foreground);
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.clinic-profile-item strong {
-  color: var(--clinic-ink);
-  font-size: 0.82rem;
-  font-weight: 600;
 }
 
 .clinic-services {
@@ -723,72 +582,229 @@
 }
 
 .clinic-schedule {
-  background: var(--background);
+  background:
+    radial-gradient(
+      ellipse at 86% 18%,
+      color-mix(in oklab, var(--clinic-teal) 9%, transparent),
+      transparent 36rem
+    ),
+    var(--background);
 }
 
-.clinic-schedule-grid {
-  display: grid;
-  grid-template-columns: 0.76fr 1.24fr;
-  align-items: start;
-  gap: clamp(3rem, 7vw, 7rem);
+.clinic-schedule-heading {
+  max-width: 47rem;
+  margin-bottom: 2rem;
 }
 
-.clinic-schedule-note {
+.clinic-schedule-heading .clinic-section-copy {
+  max-width: 40rem;
+}
+
+.clinic-today-card {
   display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
-  padding: 0.95rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.6rem;
+  padding: clamp(1.15rem, 2.4vw, 1.8rem);
   border: 1px solid color-mix(in oklab, var(--clinic-teal) 22%, var(--border));
-  border-radius: 0.7rem;
-  background: var(--clinic-soft);
-  color: var(--clinic-ink);
-  font-size: 0.75rem;
-  line-height: 1.6;
+  border-radius: 1rem;
+  background: linear-gradient(
+    115deg,
+    color-mix(in oklab, var(--clinic-teal) 8%, var(--card)),
+    var(--card) 62%
+  );
 }
 
-.clinic-schedule-note svg {
+.clinic-today-copy {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.clinic-today-kicker {
+  color: var(--clinic-teal);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.clinic-today-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem 1rem;
+}
+
+.clinic-today-details h3 {
+  margin: 0;
+  color: var(--clinic-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-weight: 400;
+}
+
+.clinic-today-details > span {
+  color: var(--muted-foreground);
+  font-size: 0.82rem;
+}
+
+.clinic-today-status-group {
+  display: grid;
+  justify-items: end;
+  gap: 0.55rem;
+}
+
+.clinic-timezone-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--muted-foreground);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.clinic-timezone-label svg {
   flex: 0 0 auto;
-  margin-top: 0.1rem;
   color: var(--clinic-teal);
 }
 
+.clinic-today-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.52rem 0.78rem;
+  border: 1px solid color-mix(in oklab, var(--clinic-teal) 20%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--clinic-teal) 8%, var(--card));
+  color: var(--clinic-teal);
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.clinic-today-status-dot {
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.clinic-today-status-closed,
+.clinic-today-status-loading {
+  border-color: var(--border);
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.clinic-schedule-content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(17rem, 0.82fr);
+  align-items: start;
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.clinic-schedule-main {
+  display: grid;
+  gap: 1.15rem;
+}
+
 .clinic-hours-card {
-  padding: 0.8rem 1.35rem;
-  border: 1px solid var(--border);
-  border-radius: 0.9rem;
+  --clinic-hours-columns: minmax(0, 0.95fr) minmax(0, 1.4fr) minmax(0, 0.8fr);
+
+  overflow: hidden;
+  padding: 1.15rem 1.35rem;
+  border: 1px solid color-mix(in oklab, var(--clinic-teal) 17%, var(--border));
+  border-radius: 1rem;
   background: var(--card);
-  box-shadow: 0 20px 50px -44px var(--clinic-ink);
+  box-shadow: 0 24px 56px -48px var(--clinic-ink);
+}
+
+.clinic-hours-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.2rem 0.65rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.clinic-hours-heading h3 {
+  margin: 0;
+  color: var(--clinic-ink);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 400;
 }
 
 .clinic-hours-row {
   display: grid;
-  grid-template-columns: minmax(6rem, 0.7fr) 1.4fr auto;
+  grid-template-columns: var(--clinic-hours-columns);
   align-items: center;
-  gap: 1rem;
-  padding: 0.95rem 0;
+  gap: 0.55rem;
+  min-height: 3.55rem;
+  padding: 0.5rem 0.65rem;
   border-bottom: 1px solid var(--border);
-  font-size: 0.82rem;
+  border-radius: 0.55rem;
+  font-size: 0.78rem;
+  transition: background-color 180ms ease;
 }
 
 .clinic-hours-row:last-child {
   border-bottom: 0;
 }
 
+.clinic-hours-row:hover {
+  background: color-mix(in oklab, var(--clinic-teal) 6%, var(--card));
+}
+
+.clinic-hours-row-today {
+  background: color-mix(in oklab, var(--clinic-teal) 8%, var(--card));
+}
+
 .clinic-hours-day {
+  min-width: 0;
   color: var(--clinic-ink);
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .clinic-hours-time {
+  min-width: 0;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.clinic-hours-row-closed .clinic-hours-day,
+.clinic-hours-row-closed .clinic-hours-time {
   color: var(--muted-foreground);
 }
 
+.clinic-hours-row-end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  justify-self: stretch;
+  gap: 0.15rem;
+}
+
+.clinic-hours-today {
+  color: var(--clinic-teal);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
 .clinic-status {
-  justify-self: end;
-  padding: 0.32rem 0.55rem;
+  padding: 0.3rem 0.52rem;
   border-radius: 999px;
-  background: var(--clinic-soft);
+  background: color-mix(in oklab, var(--clinic-teal) 9%, var(--card));
   color: var(--clinic-teal);
   font-size: 0.62rem;
   font-weight: 700;
@@ -799,6 +815,82 @@
 .clinic-status-closed {
   background: var(--muted);
   color: var(--muted-foreground);
+}
+
+.clinic-consultation-info {
+  padding: 1.35rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+}
+
+.clinic-consultation-block {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.85rem;
+}
+
+.clinic-consultation-block + .clinic-consultation-block {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.clinic-consultation-icon {
+  display: grid;
+  width: 2.45rem;
+  height: 2.45rem;
+  place-items: center;
+  border: 1px solid color-mix(in oklab, var(--clinic-teal) 18%, var(--border));
+  border-radius: 0.75rem;
+  background: color-mix(in oklab, var(--clinic-teal) 7%, var(--card));
+  color: var(--clinic-teal);
+}
+
+.clinic-consultation-block h3 {
+  margin: 0.12rem 0 0.45rem;
+  color: var(--clinic-teal);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+}
+
+.clinic-consultation-block p {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.78rem;
+  line-height: 1.65;
+}
+
+.clinic-appointment-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.2rem 1.35rem;
+  border: 1px solid color-mix(in oklab, var(--clinic-teal) 18%, var(--border));
+  border-radius: 0.95rem;
+  background: color-mix(in oklab, var(--clinic-soft) 42%, var(--card));
+}
+
+.clinic-appointment-card h3 {
+  margin: 0;
+  color: var(--clinic-ink);
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 400;
+}
+
+.clinic-appointment-card p {
+  margin: 0.35rem 0 0;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.55;
+}
+
+.clinic-schedule-cta {
+  flex: 0 0 auto;
 }
 
 .clinic-booking {
@@ -821,32 +913,20 @@
   font-size: clamp(2.7rem, 4.5vw, 4rem);
 }
 
-.clinic-form-info {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.7rem;
-  margin-top: 1.6rem;
-  padding: 0.95rem 1rem;
-  border: 1px solid color-mix(in oklab, var(--clinic-teal) 23%, var(--border));
-  border-radius: 0.7rem;
-  background: color-mix(in oklab, white 66%, var(--clinic-soft));
-  color: var(--clinic-ink);
-  font-size: 0.74rem;
-  line-height: 1.6;
-}
-
-.clinic-form-info svg {
-  flex: 0 0 auto;
-  margin-top: 0.05rem;
-  color: var(--clinic-teal);
-}
-
 .clinic-form-card {
   padding: clamp(1.25rem, 3vw, 2.2rem);
   border: 1px solid color-mix(in oklab, var(--clinic-teal) 18%, var(--border));
   border-radius: 1rem;
   background: var(--card);
   box-shadow: 0 24px 60px -48px var(--clinic-ink);
+}
+
+.clinic-form-heading {
+  margin: 0 0 1.2rem;
+  color: var(--clinic-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  font-weight: 400;
 }
 
 .clinic-form-grid {
@@ -912,10 +992,11 @@
 
 .clinic-form-privacy {
   margin: 0.85rem 0 0;
+  padding-inline-start: 0.75rem;
+  border-inline-start: 2px solid color-mix(in oklab, var(--clinic-teal) 38%, transparent);
   color: var(--muted-foreground);
-  font-size: 0.68rem;
-  line-height: 1.6;
-  text-align: center;
+  font-size: 0.72rem;
+  line-height: 1.65;
 }
 
 .clinic-form-success {
@@ -950,21 +1031,26 @@
 
 .clinic-contact-grid {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: stretch;
   gap: clamp(2.5rem, 6vw, 5rem);
   margin-top: 2.5rem;
 }
 
-.clinic-contact-list {
-  display: grid;
-  gap: 1rem;
-}
-
-.clinic-contact-item {
+.clinic-location-card {
   display: grid;
   grid-template-columns: 2.8rem minmax(0, 1fr);
   align-items: start;
+  align-content: start;
   gap: 0.9rem;
+  padding: 1.2rem;
+  border: 1px solid color-mix(in oklab, var(--clinic-teal) 12%, var(--border));
+  border-radius: 0.9rem;
+  background: color-mix(in oklab, white 76%, var(--clinic-soft));
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    border-color 200ms ease;
 }
 
 .clinic-contact-icon {
@@ -977,29 +1063,40 @@
   color: var(--clinic-teal);
 }
 
-.clinic-contact-item h3 {
-  margin: 0.08rem 0 0.3rem;
+.clinic-location-copy h3 {
+  margin: 0.08rem 0 0.4rem;
   color: var(--clinic-ink);
-  font-size: 0.82rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
   font-weight: 700;
 }
 
-.clinic-contact-item p {
+.clinic-location-copy address {
   margin: 0;
   color: var(--muted-foreground);
-  font-size: 0.78rem;
+  font-size: 0.82rem;
+  font-style: normal;
   line-height: 1.65;
+  overflow-wrap: anywhere;
 }
 
 .clinic-contact-map {
   position: relative;
-  display: flex;
-  min-height: 20rem;
-  flex-direction: column;
+  display: grid;
+  min-height: 11rem;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 1.25rem;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 0.95rem;
+  border-radius: 1rem;
   background-color: var(--card);
+  text-decoration: none;
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
 }
 
 .clinic-channels {
@@ -1016,17 +1113,9 @@
   margin-bottom: 2rem;
 }
 
-.clinic-channels-tagline {
-  margin: 0.8rem 0 0;
-  color: var(--clinic-teal);
-  font-size: 0.85rem;
-  font-weight: 700;
-  line-height: 1.65;
-}
-
 .clinic-channels-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
 }
 
@@ -1093,90 +1182,6 @@
   font-weight: 700;
 }
 
-.clinic-map-art {
-  position: relative;
-  display: grid;
-  min-height: 10rem;
-  flex: 1;
-  overflow: hidden;
-  place-items: center;
-  background: var(--clinic-soft);
-  background-image:
-    linear-gradient(
-      32deg,
-      transparent 43%,
-      color-mix(in oklab, white 78%, transparent) 44% 51%,
-      transparent 52%
-    ),
-    linear-gradient(
-      145deg,
-      transparent 42%,
-      color-mix(in oklab, white 84%, transparent) 43% 49%,
-      transparent 50%
-    ),
-    linear-gradient(
-      84deg,
-      transparent 61%,
-      color-mix(in oklab, var(--clinic-teal) 10%, transparent) 62% 64%,
-      transparent 65%
-    );
-}
-
-.clinic-map-route {
-  position: absolute;
-  top: 35%;
-  left: 22%;
-  width: 42%;
-  height: 45%;
-  border-top: 3px dashed color-mix(in oklab, var(--clinic-teal) 62%, white);
-  border-right: 3px dashed color-mix(in oklab, var(--clinic-teal) 62%, white);
-  border-radius: 0 2.5rem 0 0;
-  transform: rotate(7deg);
-}
-
-.clinic-map-pin {
-  position: absolute;
-  z-index: 1;
-  top: 48%;
-  left: 65%;
-  display: grid;
-  width: 3.75rem;
-  height: 3.75rem;
-  place-items: center;
-  border: 0.35rem solid color-mix(in oklab, white 68%, var(--clinic-soft));
-  border-radius: 1.25rem 1.25rem 1.25rem 0.3rem;
-  background: var(--clinic-teal);
-  color: white;
-  box-shadow: 0 14px 28px -14px var(--clinic-ink);
-  transform: translate(-50%, -50%) rotate(-45deg);
-}
-
-.clinic-map-pin svg {
-  transform: rotate(45deg);
-}
-
-.clinic-map-art-label {
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
-  padding: 0.48rem 0.72rem;
-  border: 1px solid color-mix(in oklab, var(--clinic-teal) 12%, white);
-  border-radius: 999px;
-  background: color-mix(in oklab, white 86%, transparent);
-  color: var(--clinic-ink);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  backdrop-filter: blur(8px);
-}
-
-.clinic-map-content {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1.1rem 1.25rem 0.95rem;
-}
-
 .clinic-map-logo {
   display: block;
   width: 3rem;
@@ -1191,34 +1196,27 @@
   gap: 0.25rem;
 }
 
-.clinic-map-platform {
-  color: var(--clinic-teal);
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-}
-
 .clinic-map-details strong {
   color: var(--clinic-ink);
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: 1.08rem;
   line-height: 1.35;
 }
 
 .clinic-map-details > span:last-child {
   color: var(--muted-foreground);
-  font-size: 0.74rem;
+  font-size: 0.78rem;
+  line-height: 1.55;
 }
 
 .clinic-map-action {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 0.5rem;
-  margin-top: auto;
-  padding: 0.85rem 1.25rem;
-  border-top: 1px solid var(--border);
+  grid-column: 2;
+  margin-top: 0.1rem;
+  padding-top: 0.25rem;
   color: var(--clinic-teal);
   font-size: 0.78rem;
   font-weight: 700;
@@ -1252,18 +1250,6 @@
   text-decoration: none;
 }
 
-@keyframes clinic-rise {
-  from {
-    opacity: 0;
-    transform: translateY(0.8rem);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @media (max-width: 1000px) {
   .clinic-desktop-nav {
     gap: 1rem;
@@ -1273,37 +1259,17 @@
     font-size: 0.75rem;
   }
 
-  .clinic-hero-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(17rem, 0.82fr);
-    gap: 3rem;
-  }
-
-  .clinic-hours-float {
-    left: -2rem;
-  }
-
   .clinic-services-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 760px) {
-  .clinic-container {
-    width: min(100% - 2rem, 40rem);
-  }
-
-  .clinic-demo-strip {
-    flex-wrap: wrap;
-    gap: 0.2rem 0.55rem;
-    font-size: 0.61rem;
-  }
-
+@media (max-width: 820px) {
   .clinic-header-inner {
     min-height: 4.7rem;
   }
 
-  .clinic-desktop-nav,
-  .clinic-header-appointment {
+  .clinic-desktop-nav {
     display: none;
   }
 
@@ -1333,53 +1299,31 @@
   .clinic-mobile-nav .clinic-button {
     margin-top: 0.35rem;
   }
+}
 
-  .clinic-hero-grid {
-    min-height: auto;
-    grid-template-columns: 1fr;
-    gap: 2.7rem;
-    padding-block: 4rem 3.5rem;
+@media (min-width: 761px) and (max-width: 820px) {
+  .clinic-mobile-nav .clinic-button {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .clinic-container {
+    width: min(100% - 2rem, 40rem);
   }
 
-  .clinic-hero h1 {
-    font-size: clamp(3rem, 12vw, 4.6rem);
+  .clinic-demo-strip {
+    flex-wrap: wrap;
+    gap: 0.2rem 0.55rem;
+    font-size: 0.61rem;
   }
 
-  .clinic-hero-copy {
-    font-size: 0.97rem;
-  }
-
-  .clinic-hero-visual {
-    width: min(100% - 1rem, 25rem);
-    justify-self: center;
-  }
-
-  .clinic-hero-photo {
-    aspect-ratio: 0.92;
-    border-radius: 8rem 8rem 1rem 1rem;
-  }
-
-  .clinic-hours-float {
-    top: 2.2rem;
-    left: -0.7rem;
-    padding: 0.7rem;
-  }
-
-  .clinic-intro-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .clinic-intro-item {
-    padding: 1rem 0.3rem;
-  }
-
-  .clinic-intro-item + .clinic-intro-item {
-    border-top: 1px solid var(--border);
-    border-left: 0;
+  .clinic-desktop-nav,
+  .clinic-header-appointment {
+    display: none;
   }
 
   .clinic-about-grid,
-  .clinic-schedule-grid,
   .clinic-booking-grid,
   .clinic-contact-grid {
     grid-template-columns: 1fr;
@@ -1395,17 +1339,20 @@
     position: static;
   }
 
-  .clinic-schedule-grid {
-    gap: 1.6rem;
+  .clinic-schedule-content-grid {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
   }
 
   .clinic-hours-card {
+    --clinic-hours-columns: minmax(0, 0.9fr) minmax(0, 1.25fr) minmax(0, 0.8fr);
+
     padding-inline: 0.9rem;
   }
 
   .clinic-hours-row {
-    grid-template-columns: minmax(5rem, 0.72fr) 1.25fr auto;
-    gap: 0.5rem;
+    grid-template-columns: var(--clinic-hours-columns);
+    gap: 0.4rem;
     font-size: 0.73rem;
   }
 
@@ -1418,10 +1365,6 @@
     margin-top: 1.8rem;
   }
 
-  .clinic-contact-map {
-    min-height: 16rem;
-  }
-
   .clinic-footer-inner {
     align-items: flex-start;
     flex-direction: column;
@@ -1431,7 +1374,6 @@
 
 @media (max-width: 450px) {
   .clinic-form-grid,
-  .clinic-profile-list,
   .clinic-services-grid {
     grid-template-columns: 1fr;
   }
@@ -1445,14 +1387,44 @@
   }
 
   .clinic-hours-row {
-    grid-template-columns: 4.4rem minmax(0, 1fr) auto;
-    font-size: 0.68rem;
+    grid-template-columns: var(--clinic-hours-columns);
+    gap: 0.25rem;
+    padding-inline: 0.4rem;
+    font-size: 0.65rem;
+  }
+
+  .clinic-hours-row-end {
+    gap: 0.1rem;
+  }
+
+  .clinic-today-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .clinic-today-status-group {
+    justify-items: start;
+  }
+
+  .clinic-appointment-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .clinic-schedule-cta {
+    width: 100%;
   }
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 700px) {
   .clinic-channels-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .clinic-channel-card:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 1rem) / 2);
   }
 }
 
@@ -1463,6 +1435,11 @@
 
   .clinic-channel-card {
     min-height: 14rem;
+  }
+
+  .clinic-channel-card:last-child {
+    grid-column: auto;
+    width: auto;
   }
 }
 
@@ -1519,7 +1496,6 @@
 .clinic-button:focus-visible,
 .clinic-menu-button:focus-visible,
 .clinic-text-link:focus-visible,
-.clinic-scroll-indicator:focus-visible,
 .clinic-footer a:focus-visible {
   outline: 3px solid color-mix(in oklab, var(--clinic-teal) 45%, white);
   outline-offset: 3px;
@@ -1530,9 +1506,9 @@
   isolation: isolate;
   background:
     radial-gradient(
-      ellipse at 80% 28%,
+      ellipse at 82% 32%,
       color-mix(in oklab, var(--clinic-soft) 78%, transparent),
-      transparent 36rem
+      transparent 34rem
     ),
     linear-gradient(
       115deg,
@@ -1541,66 +1517,54 @@
     );
 }
 
-.clinic-hero::before,
-.clinic-hero::after {
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  content: "";
-}
-
-.clinic-hero::before {
-  top: 8%;
-  right: -10rem;
-  width: 34rem;
-  aspect-ratio: 1;
-  border: 1px solid color-mix(in oklab, var(--clinic-teal) 15%, transparent);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 2.5rem color-mix(in oklab, var(--clinic-teal) 3%, transparent),
-    0 0 0 5rem color-mix(in oklab, var(--clinic-teal) 2%, transparent);
-  animation: clinic-orbit-breathe 9s ease-in-out infinite alternate;
-}
-
-.clinic-hero::after {
-  right: 5%;
-  bottom: 0;
-  left: 5%;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    color-mix(in oklab, var(--clinic-teal) 20%, transparent),
-    transparent
-  );
-}
-
 .clinic-hero-grid {
   position: relative;
-  min-height: min(47rem, calc(100svh - 8rem));
-  padding-block: 5rem 6rem;
+  min-height: min(44rem, calc(100svh - 8rem));
+  padding-block: 4.25rem;
 }
 
 .clinic-hero h1 {
-  max-width: 43rem;
-  font-size: clamp(3.65rem, 6.5vw, 6.2rem);
-  line-height: 0.98;
+  max-width: 100%;
+  font-size: clamp(2.8rem, 3.2vw, 3.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
   text-wrap: balance;
 }
 
+.clinic-hero-heading-line {
+  display: block;
+}
+
 .clinic-hero h1 em {
-  background: linear-gradient(115deg, var(--clinic-teal), oklch(0.42 0.1 204));
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  display: block;
+  color: var(--clinic-teal);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.clinic-hero-tagline {
+  margin: 0.8rem 0 0;
+  color: var(--clinic-teal);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  line-height: 1.5;
 }
 
 .clinic-hero-copy {
   max-width: 32rem;
-  font-size: 1.08rem;
+  margin: 1rem 0 0;
+  color: var(--muted-foreground);
+  font-size: 1rem;
+  line-height: 1.7;
 }
 
 .clinic-hero-actions {
-  gap: 1.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.1rem;
+  margin-top: 1.75rem;
 }
 
 .clinic-hero-actions .clinic-button {
@@ -1615,158 +1579,50 @@
   box-shadow: 0 16px 30px -17px var(--clinic-ink);
 }
 
+.clinic-hero-identity {
+  max-width: 31rem;
+  margin-top: 1.65rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid color-mix(in oklab, var(--clinic-teal) 18%, var(--border));
+}
+
+.clinic-hero-identity p {
+  margin: 0;
+}
+
+.clinic-hero-doctor {
+  color: var(--clinic-ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.clinic-hero-qualifications,
+.clinic-hero-designations {
+  color: var(--muted-foreground);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.clinic-hero-qualifications {
+  margin-top: 0.25rem !important;
+}
+
+.clinic-hero-designations {
+  margin-top: 0.08rem !important;
+}
+
 .clinic-hero-visual {
-  isolation: isolate;
-  width: min(100%, 32rem);
-  padding: 0.6rem;
-  border: 1px solid color-mix(in oklab, var(--clinic-teal) 18%, var(--border));
-  border-radius: 13rem 13rem 1.7rem 1.7rem;
-  background: color-mix(in oklab, white 55%, var(--clinic-soft));
-  box-shadow:
-    0 35px 75px -52px var(--clinic-ink),
-    0 12px 30px -24px color-mix(in oklab, var(--clinic-teal) 45%, transparent);
+  width: min(100%, 29rem);
+  justify-self: end;
 }
 
 .clinic-hero-photo {
-  aspect-ratio: 0.86;
-  border-radius: 12.5rem 12.5rem 1.2rem 1.2rem;
-}
-
-.clinic-photo-label {
-  right: 1.7rem;
-  bottom: 1.7rem;
-  left: 1.7rem;
-  padding: 1.05rem 1.2rem;
-  border-color: color-mix(in oklab, white 78%, transparent);
-  box-shadow: 0 12px 34px -28px var(--clinic-ink);
-}
-
-.clinic-photo-label strong {
-  font-size: 1.65rem;
-}
-
-.clinic-hours-float {
-  top: 4rem;
-  left: -4rem;
-  padding: 1rem 1.1rem;
-  border-radius: 0.9rem;
-  box-shadow: 0 18px 42px -28px var(--clinic-ink);
-  animation: clinic-float 5s ease-in-out infinite;
-}
-
-.clinic-hero-orbit {
-  position: absolute;
-  z-index: -1;
-  width: 1rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: color-mix(in oklab, var(--clinic-teal) 72%, white);
-  box-shadow: 0 0 0 0.45rem color-mix(in oklab, var(--clinic-teal) 12%, transparent);
-}
-
-.clinic-hero-orbit-one {
-  top: 17%;
-  right: -1.5rem;
-}
-
-.clinic-hero-orbit-two {
-  bottom: 16%;
-  left: -2.1rem;
-  width: 0.65rem;
-  background: oklch(0.72 0.08 83);
-  box-shadow: 0 0 0 0.4rem color-mix(in oklab, oklch(0.72 0.08 83) 15%, transparent);
-}
-
-.clinic-hero-credentials {
-  align-items: center;
-  max-width: 29rem;
-  margin-top: 1.7rem;
-  padding: 0.9rem 1rem;
-  border: 1px solid color-mix(in oklab, var(--clinic-teal) 18%, var(--border));
-  border-radius: 0.8rem;
-  background: color-mix(in oklab, white 74%, var(--clinic-soft));
-  box-shadow: 0 12px 32px -28px var(--clinic-ink);
-}
-
-.clinic-credential-mark {
-  display: grid;
-  width: 2.5rem;
-  min-width: 2.5rem;
-  aspect-ratio: 1;
-  place-items: center;
-  border-radius: 0.7rem;
-  background: var(--clinic-soft);
-  color: var(--clinic-teal);
-}
-
-.clinic-hero-credentials > span:last-child {
-  display: grid;
-  gap: 0.24rem;
-}
-
-.clinic-hero-credentials strong {
-  color: var(--clinic-ink);
-  font-size: 0.79rem;
-}
-
-.clinic-hero-credentials > span:last-child > span {
-  color: var(--muted-foreground);
-  font-size: 0.68rem;
-  line-height: 1.5;
-}
-
-.clinic-hero-fee {
-  align-items: center;
-  margin-top: 0.75rem;
-  font-size: 0.78rem;
-}
-
-.clinic-hero-fee strong {
-  color: var(--clinic-teal);
-  font-size: 0.92rem;
-}
-
-.clinic-scroll-indicator {
-  position: absolute;
-  bottom: 1.2rem;
-  left: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  color: var(--muted-foreground);
-  font-size: 0.67rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-decoration: none;
-  text-transform: uppercase;
-}
-
-.clinic-scroll-indicator svg {
-  color: var(--clinic-teal);
-  animation: clinic-scroll-nudge 1.8s ease-in-out infinite;
-}
-
-.clinic-intro-band {
-  position: relative;
-  z-index: 1;
-  border-color: color-mix(in oklab, var(--clinic-teal) 16%, var(--border));
-  background: linear-gradient(
-    100deg,
-    var(--clinic-sand),
-    color-mix(in oklab, white 65%, var(--clinic-soft)),
-    var(--clinic-sand)
-  );
-}
-
-.clinic-intro-item {
-  transition:
-    color 180ms ease,
-    transform 180ms ease;
-}
-
-.clinic-intro-item:hover {
-  color: var(--clinic-teal);
-  transform: translateY(-2px);
+  aspect-ratio: 0.82;
+  border: 1px solid color-mix(in oklab, var(--clinic-teal) 14%, var(--border));
+  border-radius: 1rem;
+  object-fit: cover;
+  object-position: center 38%;
+  box-shadow: 0 28px 60px -42px var(--clinic-ink);
 }
 
 .clinic-about {
@@ -1798,18 +1654,6 @@
 .clinic-about-art::before {
   border-width: 2px;
   border-color: color-mix(in oklab, var(--clinic-teal) 20%, transparent);
-}
-
-.clinic-profile-card {
-  border-color: color-mix(in oklab, var(--clinic-teal) 19%, var(--border));
-  border-radius: 1rem;
-  box-shadow: 0 18px 44px -36px var(--clinic-ink);
-}
-
-.clinic-profile-item {
-  padding: 0.8rem;
-  border-radius: 0.7rem;
-  background: color-mix(in oklab, var(--clinic-soft) 48%, white);
 }
 
 .clinic-services {
@@ -1881,12 +1725,8 @@
   --service-accent: oklch(0.62 0.09 82);
 }
 
-.clinic-service-card:nth-child(4) {
-  grid-column: 2 / span 2;
-}
-
-.clinic-service-card:nth-child(5) {
-  grid-column: 4 / span 2;
+.clinic-service-card:nth-child(6) {
+  --service-accent: oklch(0.52 0.1 265);
 }
 
 .clinic-service-card:hover {
@@ -1917,35 +1757,6 @@
 
 .clinic-service-number {
   color: var(--service-accent);
-}
-
-.clinic-schedule {
-  background:
-    radial-gradient(
-      ellipse at 85% 40%,
-      color-mix(in oklab, var(--clinic-soft) 70%, transparent),
-      transparent 35rem
-    ),
-    var(--background);
-}
-
-.clinic-hours-card {
-  overflow: hidden;
-  padding-inline: 1.45rem;
-  border-color: color-mix(in oklab, var(--clinic-teal) 18%, var(--border));
-  border-radius: 1.05rem;
-  box-shadow: 0 24px 56px -44px var(--clinic-ink);
-}
-
-.clinic-hours-row {
-  transition:
-    padding-inline 180ms ease,
-    background-color 180ms ease;
-}
-
-.clinic-hours-row:hover {
-  padding-inline: 0.5rem;
-  background: color-mix(in oklab, var(--clinic-soft) 46%, white);
 }
 
 .clinic-booking {
@@ -1982,14 +1793,9 @@
   z-index: 1;
 }
 
-.clinic-form-info,
 .clinic-form-card {
   border-radius: 1rem;
   box-shadow: 0 22px 48px -38px var(--clinic-ink);
-}
-
-.clinic-form-info {
-  background: color-mix(in oklab, white 70%, var(--clinic-soft));
 }
 
 .clinic-form-card {
@@ -2008,6 +1814,7 @@
 }
 
 .clinic-contact {
+  overflow-x: clip;
   background:
     radial-gradient(
       ellipse at 92% 78%,
@@ -2017,18 +1824,7 @@
     var(--background);
 }
 
-.clinic-contact-item {
-  padding: 1rem;
-  border: 1px solid color-mix(in oklab, var(--clinic-teal) 12%, var(--border));
-  border-radius: 0.9rem;
-  background: color-mix(in oklab, white 76%, var(--clinic-soft));
-  transition:
-    transform 200ms ease,
-    box-shadow 200ms ease,
-    border-color 200ms ease;
-}
-
-.clinic-contact-item:hover {
+.clinic-location-card:hover {
   transform: translateX(3px);
   border-color: color-mix(in oklab, var(--clinic-teal) 35%, var(--border));
   box-shadow: 0 12px 26px -22px var(--clinic-ink);
@@ -2124,50 +1920,20 @@
   transition-delay: 540ms;
 }
 
-@keyframes clinic-orbit-breathe {
-  from {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-
-  to {
-    transform: translate3d(-1rem, 0.75rem, 0) scale(1.035);
-  }
-}
-
-@keyframes clinic-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-5px);
-  }
-}
-
-@keyframes clinic-scroll-nudge {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(4px);
-  }
-}
-
 @media (max-width: 1000px) {
   .clinic-hero-grid {
-    min-height: 37rem;
-    padding-block: 4.2rem 5.5rem;
+    min-height: auto;
+    grid-template-columns: minmax(0, 1.05fr) minmax(17rem, 0.95fr);
+    gap: clamp(2rem, 4vw, 2.5rem);
+    padding-block: 3.75rem;
   }
 
   .clinic-hero h1 {
-    font-size: clamp(3.5rem, 7vw, 5.2rem);
+    font-size: clamp(2.7rem, 4.4vw, 3.8rem);
   }
 
-  .clinic-hours-float {
-    left: -2.4rem;
+  .clinic-hero-visual {
+    width: min(100%, 28rem);
   }
 
   .clinic-services-grid {
@@ -2181,49 +1947,59 @@
   }
 }
 
-@media (max-width: 760px) {
-  .clinic-hero {
-    background:
-      radial-gradient(
-        ellipse at 88% 52%,
-        color-mix(in oklab, var(--clinic-soft) 82%, transparent),
-        transparent 26rem
-      ),
-      var(--background);
-  }
-
+@media (min-width: 761px) and (max-width: 850px) {
   .clinic-hero-grid {
     min-height: auto;
-    gap: 2.2rem;
-    padding-block: 3.3rem 5.5rem;
+    grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.8fr);
+    gap: 1.5rem;
+    padding-block: 3rem;
+  }
+
+  .clinic-hero-content {
+    width: auto;
+    margin: 0;
   }
 
   .clinic-hero h1 {
-    max-width: 35rem;
-    font-size: clamp(3.2rem, 11.4vw, 4.8rem);
+    max-width: 100%;
+    font-size: clamp(2rem, 4.7vw, 2.25rem);
+  }
+
+  .clinic-hero-actions {
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  .clinic-hero-actions .clinic-button {
+    padding-inline: 1rem;
   }
 
   .clinic-hero-visual {
-    width: min(100% - 1.4rem, 26rem);
+    width: min(100%, 20rem);
+  }
+}
+
+@media (max-width: 760px) {
+  .clinic-hero-grid {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    padding-block: 3.25rem;
   }
 
-  .clinic-hours-float {
-    left: -1.5rem;
+  .clinic-hero-content {
+    width: min(100%, 44rem);
+    margin-inline: auto;
   }
 
-  .clinic-scroll-indicator {
-    bottom: 1rem;
-    left: 50%;
-    transform: translateX(-50%);
-    white-space: nowrap;
+  .clinic-hero h1 {
+    max-width: 100%;
+    font-size: clamp(3rem, 7.5vw, 4.25rem);
   }
 
-  .clinic-profile-item {
-    padding: 0.65rem;
-  }
-
-  .clinic-contact-item:hover {
-    transform: translateY(-2px);
+  .clinic-hero-visual {
+    width: min(100%, 25rem);
+    justify-self: center;
   }
 }
 
@@ -2238,38 +2014,58 @@
   }
 
   .clinic-hero-grid {
-    padding-top: 2.8rem;
+    gap: 1.8rem;
+    padding-block: 2.65rem 3rem;
   }
 
   .clinic-hero h1 {
-    font-size: clamp(2.95rem, 11vw, 3.6rem);
+    max-width: 100%;
+    font-size: clamp(1.8rem, 8vw, 2.1rem);
+    line-height: 1.08;
+  }
+
+  .clinic-hero-tagline {
+    margin-top: 0.65rem;
+    font-size: 0.94rem;
   }
 
   .clinic-hero-copy {
-    margin-top: 1.1rem;
+    margin-top: 0.8rem;
+    font-size: 0.92rem;
   }
 
-  .clinic-hero-credentials {
-    padding: 0.75rem;
+  .clinic-hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin-top: 1.25rem;
   }
 
-  .clinic-hero-credentials > span:last-child > span {
-    font-size: 0.62rem;
+  .clinic-hero-actions .clinic-button {
+    width: 100%;
   }
 
-  .clinic-photo-label {
-    right: 1rem;
-    bottom: 1rem;
-    left: 1rem;
+  .clinic-hero-actions .clinic-text-link {
+    min-height: 2.75rem;
+    justify-content: center;
   }
 
-  .clinic-photo-label strong {
-    font-size: 1.4rem;
+  .clinic-hero-visual {
+    width: min(100%, 20rem);
   }
 
-  .clinic-hours-float {
-    left: -0.9rem;
-    max-width: calc(100% + 0.5rem);
+  .clinic-hero-photo {
+    aspect-ratio: 0.86;
+  }
+
+  .clinic-hero-identity {
+    margin-top: 1.2rem;
+    padding-top: 0.75rem;
+  }
+
+  .clinic-hero-qualifications,
+  .clinic-hero-designations {
+    font-size: 0.74rem;
   }
 
   .clinic-services-grid {
@@ -2289,12 +2085,6 @@
     opacity: 1;
     transform: none;
     transition: none;
-  }
-
-  .clinic-hero::before,
-  .clinic-hours-float,
-  .clinic-scroll-indicator svg {
-    animation: none;
   }
 }
 
@@ -2463,6 +2253,44 @@
   color: var(--clinic-teal);
 }
 
+.clinic-motion-ready .clinic-topics-list li[data-reveal] {
+  transition: none;
+}
+
+.clinic-motion-ready .clinic-topics-list li[data-revealed="true"] {
+  animation: clinic-topic-card-reveal 580ms cubic-bezier(0.22, 0.65, 0.3, 1) backwards;
+}
+
+.clinic-motion-ready .clinic-topics-list li[data-revealed="true"]:hover {
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+@keyframes clinic-topic-card-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clinic-motion-ready .clinic-topics-list li[data-reveal],
+  .clinic-topics-list li,
+  .clinic-topics-list li:hover {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+}
+
 .clinic-telehealth {
   background:
     radial-gradient(
@@ -2480,37 +2308,12 @@
   gap: clamp(2.5rem, 6vw, 5rem);
 }
 
-.clinic-telehealth-fee {
-  display: grid;
-  max-width: 25rem;
-  gap: 0.25rem;
-  margin-block: 1.5rem;
-  padding: 1rem 1.15rem;
-  border: 1px solid color-mix(in oklab, var(--clinic-teal) 24%, var(--border));
-  border-radius: 0.85rem;
-  background: color-mix(in oklab, white 85%, var(--clinic-soft));
-  box-shadow: 0 14px 36px -30px var(--clinic-ink);
-}
-
-.clinic-telehealth-fee > span {
-  color: var(--muted-foreground);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.clinic-telehealth-fee strong {
-  color: var(--clinic-teal);
+.clinic-telehealth-process-heading {
+  margin: 0 0 1rem;
+  color: var(--clinic-ink);
   font-family: var(--font-display);
-  font-size: 2.2rem;
+  font-size: clamp(1.45rem, 2.4vw, 1.8rem);
   font-weight: 400;
-}
-
-.clinic-telehealth-fee small {
-  color: var(--muted-foreground);
-  font-size: 0.7rem;
-  line-height: 1.5;
 }
 
 .clinic-telehealth-steps {
@@ -2524,7 +2327,7 @@
 .clinic-telehealth-steps li {
   display: grid;
   grid-template-columns: 2.8rem minmax(0, 1fr);
-  align-items: center;
+  align-items: start;
   gap: 1rem;
   padding: 1.05rem 1.15rem;
   border: 1px solid color-mix(in oklab, var(--clinic-teal) 16%, var(--border));
@@ -2538,6 +2341,7 @@
   width: 2.6rem;
   aspect-ratio: 1;
   place-items: center;
+  margin-top: 0.05rem;
   border-radius: 0.8rem;
   background: var(--clinic-soft);
   color: var(--clinic-teal);
@@ -2545,40 +2349,40 @@
   font-weight: 700;
 }
 
-.clinic-telehealth-steps p {
+.clinic-telehealth-step-copy h4 {
   margin: 0;
   color: var(--clinic-ink);
-  font-size: 0.82rem;
-  line-height: 1.6;
+  font-size: 0.88rem;
+  font-weight: 650;
+  line-height: 1.4;
 }
 
-.clinic-contact-item address {
+.clinic-telehealth-step-copy p {
+  margin: 0.35rem 0 0;
   color: var(--muted-foreground);
-  font-size: 0.78rem;
-  font-style: normal;
+  font-size: 0.76rem;
   line-height: 1.65;
 }
 
-.clinic-social-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  width: fit-content;
-  color: var(--clinic-teal);
+.clinic-telehealth-note {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid color-mix(in oklab, var(--clinic-teal) 17%, var(--border));
+  border-radius: 0.75rem;
+  background: color-mix(in oklab, var(--clinic-soft) 48%, transparent);
+  color: var(--muted-foreground);
   font-size: 0.78rem;
-  font-weight: 700;
-  text-decoration: none;
+  line-height: 1.6;
 }
 
-.clinic-social-link:hover {
-  color: var(--clinic-ink);
-}
-
-.clinic-contact-map {
-  text-decoration: none;
-  transition:
-    transform 220ms ease,
-    box-shadow 220ms ease;
+.clinic-telehealth-note svg {
+  flex: 0 0 auto;
+  margin-top: 0.1rem;
+  color: var(--clinic-teal);
 }
 
 .clinic-contact-map:focus-visible {

@@ -48,12 +48,14 @@ export function AppointmentForm() {
 
   return (
     <div className="clinic-form-card">
+      <h3 className="clinic-form-heading" id="consultation-details-heading">
+        Your Consultation Details
+      </h3>
       {whatsappUrl && (
         <div className="clinic-form-success" role="status">
           <MessageCircleHeart size={18} aria-hidden="true" />
           <span>
-            WhatsApp has been opened with your message. Review it and tap Send. Your appointment is
-            not confirmed until the clinic confirms availability.{" "}
+            WhatsApp has been opened with your message. Review it and tap Send.{" "}
             <a
               className="clinic-whatsapp-fallback"
               href={whatsappUrl}
@@ -66,7 +68,7 @@ export function AppointmentForm() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} aria-labelledby="consultation-details-heading">
         {formError && (
           <p className="clinic-field-error" role="alert">
             {formError}
@@ -128,7 +130,7 @@ export function AppointmentForm() {
               onChange={() => setWhatsappUrl("")}
             />
             <span className="clinic-field-hint">
-              Telehealth times are agreed with the clinic. The clinic will confirm availability.
+              Enter a preferred time in Pakistan Standard Time (PKT).
             </span>
           </div>
         </div>
@@ -137,8 +139,9 @@ export function AppointmentForm() {
           Continue to WhatsApp <ArrowRight size={16} aria-hidden="true" />
         </Button>
         <p className="clinic-form-privacy">
-          No appointment is booked automatically. Review and manually send the WhatsApp message; the
-          clinic must confirm your appointment.
+          Your request is not an automatic appointment confirmation. WhatsApp will open with a
+          prepared message for you to review and send. The clinic will contact you to confirm
+          availability.
         </p>
       </form>
     </div>

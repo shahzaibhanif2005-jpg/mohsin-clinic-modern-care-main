@@ -4,15 +4,14 @@ import {
   ArrowRight,
   ArrowUpRight,
   Activity,
-  CalendarDays,
+  Brain,
   Check,
-  ChevronDown,
   Clock3,
   HeartHandshake,
   HeartPulse,
   MapPin,
   Menu,
-  MessageCircleHeart,
+  Phone,
   ShieldCheck,
   Sparkles,
   Stethoscope,
@@ -22,6 +21,7 @@ import {
 import { Button } from "@/components/ui/button";
 import {
   clinicInfo,
+  clinicHeroContent,
   clinicChannels,
   clinicSchedule,
   clinicServices,
@@ -30,6 +30,7 @@ import {
 } from "./clinic-content";
 import { AppointmentForm } from "./appointment-form";
 import { ClinicMark } from "./clinic-mark";
+import { formatClinicHours, getClinicAvailability } from "./clinic-schedule";
 
 const navigation = [
   { label: "Home", href: "#home" },
@@ -47,6 +48,7 @@ const serviceIcons = [
   <HeartPulse size={21} aria-hidden="true" />,
   <Activity size={21} aria-hidden="true" />,
   <Sparkles size={21} aria-hidden="true" />,
+  <Brain size={21} aria-hidden="true" />,
 ];
 
 function ClinicHeader() {
@@ -135,8 +137,40 @@ function SectionEyebrow({ children }: { children: ReactNode }) {
   );
 }
 
+function TodayAvailabilityCard({
+  availability,
+}: {
+  availability: ReturnType<typeof getClinicAvailability> | null;
+}) {
+  return (
+    <div className="clinic-today-card" data-reveal="up" data-reveal-delay="1">
+      <div className="clinic-today-copy">
+        <span className="clinic-today-kicker">Today's availability</span>
+        <div className="clinic-today-details">
+          <h3>{availability?.day ?? "Today"}</h3>
+          <span>{availability?.hours ?? "See weekly hours below"}</span>
+        </div>
+      </div>
+      <div className="clinic-today-status-group">
+        <span className="clinic-timezone-label">
+          <Clock3 size={12} aria-hidden="true" />
+          Pakistan Standard Time (PKT)
+        </span>
+        <span
+          className={`clinic-today-status clinic-today-status-${availability?.state ?? "loading"}`}
+          role="status"
+        >
+          <span className="clinic-today-status-dot" aria-hidden="true" />
+          {availability?.label ?? "Checking today's availability"}
+        </span>
+      </div>
+    </div>
+  );
+}
+
 export function ClinicSite() {
   const siteRef = useRef<HTMLDivElement>(null);
+  const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
     const site = siteRef.current;
@@ -145,8 +179,6 @@ export function ClinicSite() {
     if (!site || !("IntersectionObserver" in window) || motionPreference?.matches) {
       return;
     }
-
-    site.classList.add("clinic-motion-ready");
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -161,12 +193,31 @@ export function ClinicSite() {
     );
 
     site.querySelectorAll("[data-reveal]").forEach((element) => observer.observe(element));
+    site.classList.add("clinic-motion-ready");
 
     return () => {
       observer.disconnect();
       site.classList.remove("clinic-motion-ready");
     };
   }, []);
+
+  useEffect(() => {
+    let timeout: number;
+
+    const refreshAvailability = () => {
+      const currentTime = new Date();
+      setNow(currentTime);
+      timeout = window.setTimeout(
+        refreshAvailability,
+        60_000 - (currentTime.getSeconds() * 1_000 + currentTime.getMilliseconds()),
+      );
+    };
+
+    refreshAvailability();
+    return () => window.clearTimeout(timeout);
+  }, []);
+
+  const todayAvailability = now ? getClinicAvailability(now) : null;
 
   return (
     <div className="clinic-site" ref={siteRef}>
@@ -175,62 +226,43 @@ export function ClinicSite() {
       <main>
         <section className="clinic-hero" id="home" aria-labelledby="hero-heading">
           <div className="clinic-container clinic-hero-grid">
-            <div>
+            <div className="clinic-hero-content">
               <SectionEyebrow>
                 <span data-reveal="up" data-reveal-delay="1">
                   {clinicInfo.name}
                 </span>
               </SectionEyebrow>
               <h1 id="hero-heading" data-reveal="up" data-reveal-delay="2">
-                Comprehensive Family Healthcare,
-                <br />
+                <span className="clinic-hero-heading-line">Comprehensive Family</span>{" "}
+                <span className="clinic-hero-heading-line">Healthcare.</span>{" "}
                 <em>Expert Pain Management.</em>
               </h1>
-              <p className="clinic-hero-copy" data-reveal="up" data-reveal-delay="3">
-                {clinicInfo.tagline} Led by {clinicInfo.doctor} (MBBS, MSc Pain Medicine, MCPS),
-                Consultant Pain Physician and Family Physician, with an individualized,
-                patient-centred approach to consultations in Lahore.
+              <p className="clinic-hero-tagline" data-reveal="up" data-reveal-delay="3">
+                {clinicHeroContent.tagline}
               </p>
-              <div className="clinic-hero-actions" data-reveal="up" data-reveal-delay="4">
+              <p className="clinic-hero-copy" data-reveal="up" data-reveal-delay="4">
+                {clinicHeroContent.introduction}
+              </p>
+              <div className="clinic-hero-actions" data-reveal="up" data-reveal-delay="5">
                 <Button asChild size="lg" className="clinic-button">
                   <a href="#appointment">
-                    Request via WhatsApp <ArrowRight size={16} aria-hidden="true" />
+                    Request a Consultation <ArrowRight size={16} aria-hidden="true" />
                   </a>
                 </Button>
                 <a className="clinic-text-link" href="#about">
-                  Meet the doctor <ArrowDownRight size={16} aria-hidden="true" />
+                  Meet the Doctor <ArrowDownRight size={16} aria-hidden="true" />
                 </a>
               </div>
-              <p
-                className="clinic-hero-note clinic-hero-credentials"
-                data-reveal="up"
-                data-reveal-delay="5"
-              >
-                <span className="clinic-credential-mark" aria-hidden="true">
-                  <Stethoscope size={16} />
-                </span>
-                <span>
-                  <strong>{clinicInfo.doctor}</strong>
-                  <span>{clinicInfo.qualifications.join(" · ")}</span>
-                  <span>{clinicInfo.designations.join(" · ")}</span>
-                </span>
-              </p>
-              <p
-                className="clinic-hero-note clinic-hero-fee"
-                data-reveal="up"
-                data-reveal-delay="6"
-              >
-                <Sparkles size={15} aria-hidden="true" />
-                <span>
-                  Consultation fee <strong>Rs. {clinicInfo.consultationFee}</strong> for physical
-                  and telehealth · paid after consultation
-                </span>
-              </p>
+              <div className="clinic-hero-identity" data-reveal="up" data-reveal-delay="6">
+                <p className="clinic-hero-doctor">{clinicInfo.doctor}</p>
+                <p className="clinic-hero-qualifications">
+                  {clinicInfo.qualifications.join(" · ")}
+                </p>
+                <p className="clinic-hero-designations">{clinicInfo.designations.join(" · ")}</p>
+              </div>
             </div>
 
             <div className="clinic-hero-visual" data-reveal="right" data-reveal-delay="3">
-              <span className="clinic-hero-orbit clinic-hero-orbit-one" aria-hidden="true" />
-              <span className="clinic-hero-orbit clinic-hero-orbit-two" aria-hidden="true" />
               <img
                 className="clinic-hero-photo"
                 src={clinicInfo.doctorPhoto}
@@ -240,51 +272,9 @@ export function ClinicSite() {
                 fetchPriority="high"
                 decoding="async"
               />
-              <div className="clinic-photo-label">
-                <span>{clinicInfo.designations.join(" · ")}</span>
-                <strong>{clinicInfo.doctor}</strong>
-                <small>{clinicInfo.qualifications.join(" · ")}</small>
-              </div>
-              <div className="clinic-hours-float">
-                <span>
-                  <Clock3 size={18} aria-hidden="true" />
-                </span>
-                <div>
-                  Clinic hours
-                  <small>Mon–Wed, Fri–Sat · 4:00–8:00 PM</small>
-                </div>
-                <a href="#schedule" aria-label="View clinic schedule">
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
-              </div>
             </div>
-            <a
-              className="clinic-scroll-indicator"
-              href="#about"
-              aria-label="Scroll to doctor information"
-            >
-              <span>Scroll to explore</span>
-              <ChevronDown size={17} aria-hidden="true" />
-            </a>
           </div>
         </section>
-
-        <div className="clinic-intro-band" aria-label="Clinic experience highlights">
-          <div className="clinic-container clinic-intro-grid">
-            <div className="clinic-intro-item">
-              <HeartHandshake size={20} aria-hidden="true" />
-              Physical walk-ins during clinic hours
-            </div>
-            <div className="clinic-intro-item">
-              <CalendarDays size={20} aria-hidden="true" />
-              Rs. {clinicInfo.consultationFee} for both consultation types
-            </div>
-            <div className="clinic-intro-item">
-              <MessageCircleHeart size={20} aria-hidden="true" />
-              Appointment requests via WhatsApp
-            </div>
-          </div>
-        </div>
 
         <section className="clinic-section clinic-about" id="about" aria-labelledby="about-heading">
           <div className="clinic-container clinic-about-grid">
@@ -310,30 +300,34 @@ export function ClinicSite() {
             <div data-reveal="right">
               <SectionEyebrow>About the doctor</SectionEyebrow>
               <h2 className="clinic-heading" id="about-heading">
-                Family care with a focus on pain management.
+                {clinicInfo.doctor}
               </h2>
-              <p className="clinic-section-copy">
-                {clinicInfo.doctor} (MBBS, MSc Pain Medicine, MCPS) consults as a Family Physician
-                and Consultant Pain Physician. The clinic offers family medicine consultations and
-                assessment of pain-related concerns. Consultation suitability can be discussed
-                directly with the clinic.
-              </p>
-
-              <div className="clinic-profile-card" data-reveal="up" data-reveal-delay="2">
-                <div className="clinic-profile-title">
-                  <h3>Dr. Muhammad Mohsin</h3>
-                  <span className="clinic-profile-pill">MFHPC</span>
-                </div>
-                <div className="clinic-profile-list">
-                  <div className="clinic-profile-item">
-                    <span>Qualifications</span>
-                    <strong>{clinicInfo.qualifications.join(", ")}</strong>
-                  </div>
-                  <div className="clinic-profile-item">
-                    <span>Designation</span>
-                    <strong>{clinicInfo.designations.join(" · ")}</strong>
-                  </div>
-                </div>
+              <p className="clinic-about-qualifications">{clinicInfo.qualifications.join(", ")}</p>
+              <ul className="clinic-about-designations" aria-label="Professional designations">
+                {clinicInfo.designations.map((designation) => (
+                  <li key={designation}>{designation}</li>
+                ))}
+              </ul>
+              <div className="clinic-section-copy clinic-about-bio">
+                <p>
+                  Dr. Muhammad Mohsin is a medical professional with qualifications in medicine and
+                  postgraduate training in Pain Medicine. He is dedicated to providing comprehensive
+                  family healthcare and specialized consultation in pain management, with an
+                  emphasis on individualized patient assessment and evidence-based medical practice.
+                </p>
+                <p>
+                  His clinical approach focuses on understanding each patient&apos;s medical
+                  history, evaluating their health concerns and developing appropriate management
+                  recommendations based on individual needs. With professional interests spanning
+                  family medicine and pain management, he aims to address a broad range of
+                  healthcare concerns while maintaining a patient-centred approach.
+                </p>
+                <p>
+                  At Mohsin Family Health &amp; Pain Management Centre, he is committed to
+                  delivering professional medical consultation, promoting informed healthcare
+                  decisions and supporting patients in improving their overall health and quality of
+                  life.
+                </p>
               </div>
             </div>
           </div>
@@ -409,9 +403,9 @@ export function ClinicSite() {
                 <span>Medical guidance depends on individual assessment and consultation.</span>
               </div>
             </div>
-            <ul className="clinic-topics-list" data-reveal="right">
+            <ul className="clinic-topics-list">
               {healthTopics.map((topic, index) => (
-                <li key={topic} data-reveal="up" data-reveal-delay={String(index % 4)}>
+                <li key={topic} data-reveal="up" style={{ animationDelay: `${index * 80}ms` }}>
                   <Check size={16} aria-hidden="true" />
                   <span>{topic}</span>
                 </li>
@@ -425,38 +419,86 @@ export function ClinicSite() {
           id="schedule"
           aria-labelledby="schedule-heading"
         >
-          <div className="clinic-container clinic-schedule-grid">
-            <div data-reveal="left">
-              <SectionEyebrow>Clinic schedule</SectionEyebrow>
+          <div className="clinic-container">
+            <div className="clinic-schedule-heading" data-reveal="up">
+              <SectionEyebrow>CLINIC AVAILABILITY</SectionEyebrow>
               <h2 className="clinic-heading" id="schedule-heading">
-                Clinic working hours.
+                Plan Your Visit
               </h2>
               <p className="clinic-section-copy">
-                Physical walk-in patients are accepted during opening hours.
+                Explore our weekly consultation hours and plan your visit at a convenient time.
               </p>
-              <div className="clinic-schedule-note">
-                <Clock3 size={17} aria-hidden="true" />
-                <span>
-                  Physical walk-in patients are accepted during opening hours. Phone consultations
-                  are arranged at a mutually agreed time.
-                </span>
-              </div>
             </div>
 
-            <div
-              className="clinic-hours-card"
-              aria-label="Weekly clinic schedule"
-              data-reveal="right"
-            >
-              {clinicSchedule.map((item) => (
-                <div className="clinic-hours-row" key={item.day}>
-                  <span className="clinic-hours-day">{item.day}</span>
-                  <span className="clinic-hours-time">{item.time}</span>
-                  <span className={`clinic-status${item.open ? "" : " clinic-status-closed"}`}>
-                    {item.open ? "Open" : "Closed"}
-                  </span>
+            <TodayAvailabilityCard availability={todayAvailability} />
+
+            <div className="clinic-schedule-content-grid">
+              <div className="clinic-schedule-main">
+                <div
+                  className="clinic-hours-card"
+                  role="group"
+                  aria-labelledby="weekly-hours-heading"
+                >
+                  <div className="clinic-hours-heading">
+                    <h3 id="weekly-hours-heading">Weekly schedule</h3>
+                  </div>
+                  {clinicSchedule.map((item, index) => {
+                    const isOpen = item.openMinutes !== null && item.closeMinutes !== null;
+                    const isToday = todayAvailability?.day === item.day;
+
+                    return (
+                      <div
+                        className={`clinic-hours-row${isToday ? " clinic-hours-row-today" : ""}${!isOpen ? " clinic-hours-row-closed" : ""}`}
+                        key={item.day}
+                        data-reveal="up"
+                        data-reveal-delay={String(index)}
+                      >
+                        <span className="clinic-hours-day">{item.day}</span>
+                        <span className="clinic-hours-time">{formatClinicHours(item)}</span>
+                        <span className="clinic-hours-row-end">
+                          {isToday && <span className="clinic-hours-today">Today</span>}
+                          <span className={`clinic-status${isOpen ? "" : " clinic-status-closed"}`}>
+                            {isOpen ? "Open" : "Closed"}
+                          </span>
+                        </span>
+                      </div>
+                    );
+                  })}
                 </div>
-              ))}
+
+                <div className="clinic-appointment-card" data-reveal="up" data-reveal-delay="2">
+                  <div>
+                    <h3>Need a Consultation?</h3>
+                    <p>Contact the clinic to request an appointment at a convenient time.</p>
+                  </div>
+                  <Button asChild size="sm" className="clinic-button clinic-schedule-cta">
+                    <a href="#appointment">
+                      Request an Appointment <ArrowRight size={15} aria-hidden="true" />
+                    </a>
+                  </Button>
+                </div>
+              </div>
+
+              <aside className="clinic-consultation-info" aria-label="Consultation information">
+                <div className="clinic-consultation-block">
+                  <span className="clinic-consultation-icon">
+                    <MapPin size={18} aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h3>IN-PERSON CONSULTATIONS</h3>
+                    <p>Walk-in patients are welcome during clinic hours.</p>
+                  </div>
+                </div>
+                <div className="clinic-consultation-block">
+                  <span className="clinic-consultation-icon">
+                    <Phone size={18} aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h3>PHONE CONSULTATIONS</h3>
+                    <p>Phone consultations are arranged at a mutually agreed time.</p>
+                  </div>
+                </div>
+              </aside>
             </div>
           </div>
         </section>
@@ -468,37 +510,37 @@ export function ClinicSite() {
         >
           <div className="clinic-container clinic-telehealth-grid">
             <div data-reveal="left">
-              <SectionEyebrow>Phone consultations</SectionEyebrow>
+              <SectionEyebrow>TELEHEALTH CONSULTATIONS</SectionEyebrow>
               <h2 className="clinic-heading" id="telehealth-heading">
-                Telehealth, arranged together.
+                Healthcare, Beyond the Clinic.
               </h2>
               <p className="clinic-section-copy">
-                Remote consultations take place by phone at a mutually agreed time. Patients may
-                discuss their symptoms and relevant medical reports; advice and guidance are
-                provided as appropriate. Follow-up consultations can be arranged.
+                Access medical consultation from the comfort of your home through scheduled phone
+                consultations. Discuss your symptoms, share relevant medical reports and receive
+                personalized medical advice and guidance as appropriate. Follow-up consultations can
+                also be arranged when needed.
               </p>
-              <div className="clinic-telehealth-fee">
-                <span>Consultation fee</span>
-                <strong>Rs. {clinicInfo.consultationFee}</strong>
-                <small>
-                  Same fee as an in-person consultation · pay after consultation · confirm current
-                  fee with the clinic
-                </small>
-              </div>
-              <Button asChild size="sm" className="clinic-button">
-                <a href={clinicInfo.whatsappUrl} target="_blank" rel="noopener noreferrer">
-                  Arrange by WhatsApp <ArrowUpRight size={15} aria-hidden="true" />
-                </a>
-              </Button>
             </div>
-            <ol className="clinic-telehealth-steps" data-reveal="right">
-              {telehealthSteps.map((step, index) => (
-                <li key={step} data-reveal="up" data-reveal-delay={String(index + 1)}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  <p>{step}</p>
-                </li>
-              ))}
-            </ol>
+            <div className="clinic-telehealth-process">
+              <h3 className="clinic-telehealth-process-heading" data-reveal="right">
+                How Telehealth Works
+              </h3>
+              <ol className="clinic-telehealth-steps" data-reveal="right">
+                {telehealthSteps.map((step, index) => (
+                  <li key={step.title} data-reveal="up" data-reveal-delay={String(index + 1)}>
+                    <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                    <div className="clinic-telehealth-step-copy">
+                      <h4>{step.title}</h4>
+                      <p>{step.description}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <p className="clinic-telehealth-note" data-reveal="up">
+              <Clock3 size={15} aria-hidden="true" />
+              Phone consultations are conducted at a mutually agreed time.
+            </p>
           </div>
         </section>
 
@@ -509,23 +551,15 @@ export function ClinicSite() {
         >
           <div className="clinic-container clinic-booking-grid">
             <div className="clinic-booking-aside" data-reveal="left">
-              <SectionEyebrow>Appointment requests via WhatsApp</SectionEyebrow>
+              <SectionEyebrow>APPOINTMENT REQUESTS</SectionEyebrow>
               <h2 className="clinic-heading" id="booking-heading">
-                Request a consultation.
+                Request Your Consultation.
               </h2>
               <p className="clinic-section-copy">
-                Physical walk-ins are welcome during clinic hours. Telehealth consultations take
-                place by phone at a mutually agreed time. The Rs. {clinicInfo.consultationFee} fee
-                applies to both consultation types and is paid after the consultation.
+                Whether you prefer an in-person visit or a phone consultation, you can submit your
+                preferred consultation details through WhatsApp. Walk-in patients are welcome during
+                clinic hours, while telehealth consultations are arranged at a mutually agreed time.
               </p>
-              <div className="clinic-form-info">
-                <MessageCircleHeart size={17} aria-hidden="true" />
-                <span>
-                  This website does not store requests or confirm appointments. WhatsApp opens with
-                  a prepared message for you to review and send; the clinic must confirm
-                  availability.
-                </span>
-              </div>
             </div>
             <div data-reveal="right">
               <AppointmentForm />
@@ -540,56 +574,26 @@ export function ClinicSite() {
         >
           <div className="clinic-container">
             <div data-reveal="up">
-              <SectionEyebrow>Contact the clinic</SectionEyebrow>
+              <SectionEyebrow>CONTACT THE CLINIC</SectionEyebrow>
               <h2 className="clinic-heading" id="contact-heading">
-                {clinicInfo.name}.
+                Visit Our Clinic.
               </h2>
-              <p className="clinic-section-copy">{clinicInfo.tagline}</p>
+              <p className="clinic-section-copy">
+                Find us at our clinic in Central Park Housing Society, Lahore. We welcome patients
+                seeking comprehensive family healthcare and specialized pain management
+                consultation.
+              </p>
             </div>
 
-            <div className="clinic-contact-grid" data-reveal="up">
-              <div className="clinic-contact-list" data-reveal="left">
-                <div className="clinic-contact-item">
-                  <span className="clinic-contact-icon">
-                    <MapPin size={19} aria-hidden="true" />
-                  </span>
-                  <div>
-                    <h3>Clinic location</h3>
-                    <address>{clinicInfo.address}</address>
-                  </div>
+            <div className="clinic-contact-grid">
+              <div className="clinic-location-card" data-reveal="left">
+                <span className="clinic-contact-icon">
+                  <MapPin size={19} aria-hidden="true" />
+                </span>
+                <div className="clinic-location-copy">
+                  <h3>Our Clinic Location</h3>
+                  <address>{clinicInfo.address}</address>
                 </div>
-                <div className="clinic-contact-item">
-                  <span className="clinic-contact-icon">
-                    <Clock3 size={19} aria-hidden="true" />
-                  </span>
-                  <div>
-                    <h3>Clinic hours</h3>
-                    <p>Monday–Wednesday and Friday–Saturday, 4:00 PM–8:00 PM</p>
-                  </div>
-                </div>
-                <div className="clinic-contact-item">
-                  <span className="clinic-contact-icon">
-                    <MessageCircleHeart size={19} aria-hidden="true" />
-                  </span>
-                  <div>
-                    <h3>WhatsApp</h3>
-                    <p>{clinicInfo.whatsappDisplay}</p>
-                  </div>
-                </div>
-                <Button asChild size="sm" className="clinic-button">
-                  <a href={clinicInfo.whatsappUrl} target="_blank" rel="noopener noreferrer">
-                    Open WhatsApp <ArrowRight size={15} aria-hidden="true" />
-                  </a>
-                </Button>
-                <a
-                  className="clinic-social-link"
-                  href={clinicInfo.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Instagram · {clinicInfo.instagramHandle}
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </a>
               </div>
 
               <a
@@ -597,30 +601,19 @@ export function ClinicSite() {
                 href={clinicInfo.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Open Google Maps for ${clinicInfo.address}`}
                 data-reveal="right"
               >
-                <span className="clinic-map-art" aria-hidden="true">
-                  <span className="clinic-map-route" />
-                  <span className="clinic-map-pin">
-                    <MapPin size={24} aria-hidden="true" />
-                  </span>
-                  <span className="clinic-map-art-label">Lahore · Clinic location</span>
-                </span>
-                <span className="clinic-map-content">
-                  <img
-                    className="clinic-map-logo"
-                    src="/images/social/google-maps.svg"
-                    alt=""
-                    width="48"
-                    height="48"
-                    loading="lazy"
-                  />
-                  <span className="clinic-map-details">
-                    <span className="clinic-map-platform">Google Maps · Get directions</span>
-                    <strong>{clinicInfo.name}</strong>
-                    <span>Open the clinic location in Google Maps.</span>
-                  </span>
+                <img
+                  className="clinic-map-logo"
+                  src="/images/social/google-maps.svg"
+                  alt=""
+                  width="48"
+                  height="48"
+                  loading="lazy"
+                />
+                <span className="clinic-map-details">
+                  <strong>Find Us on Google Maps</strong>
+                  <span>View our clinic location and get directions.</span>
                 </span>
                 <span className="clinic-map-action">
                   Get Directions <ArrowUpRight size={17} aria-hidden="true" />
@@ -637,15 +630,14 @@ export function ClinicSite() {
         >
           <div className="clinic-container">
             <div className="clinic-section-heading clinic-channels-heading" data-reveal="up">
-              <SectionEyebrow>Official channels · {clinicInfo.abbreviation}</SectionEyebrow>
+              <SectionEyebrow>OFFICIAL CHANNELS · {clinicInfo.abbreviation}</SectionEyebrow>
               <h2 className="clinic-heading" id="channels-heading">
-                Connect With Us
+                Connect With Us.
               </h2>
               <p className="clinic-section-copy">
                 Stay connected with Mohsin Family Health &amp; Pain Management Centre through our
-                official digital platforms.
+                official digital platforms for clinic updates, health information and announcements.
               </p>
-              <p className="clinic-channels-tagline">{clinicInfo.tagline}</p>
             </div>
 
             <div className="clinic-channels-grid">
