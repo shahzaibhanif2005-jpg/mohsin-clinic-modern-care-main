@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="40" y1="22" x2="599" y2="400" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EDF4FB"/>
+      <stop offset="1" stop-color="#E7F5F1"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="176" y1="111" x2="437" y2="329" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#284C62"/>
+      <stop offset="1" stop-color="#18384D"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="420" rx="28" fill="url(#bg)"/>
+  <circle cx="523" cy="91" r="52" fill="#fff" fill-opacity=".58"/>
+  <circle cx="104" cy="326" r="61" fill="#D6ECE7" fill-opacity=".72"/>
+  <path d="M92 101h82m-82 18h55" stroke="#A7C6CA" stroke-width="5" stroke-linecap="round"/>
+  <path d="M460 281c36-2 58 16 58 41v20H405v-21c0-23 20-39 55-40Z" fill="#D8B8A7"/>
+  <path d="M403 344v-22c0-23 19-40 51-41m63 63v-22c0-25-20-41-57-41" stroke="#B48E7D" stroke-width="3"/>
+  <rect x="173" y="95" width="282" height="246" rx="28" fill="url(#screen)" stroke="#fff" stroke-opacity=".85" stroke-width="7"/>
+  <rect x="198" y="120" width="232" height="120" rx="15" fill="#E8F4F1"/>
+  <path d="M220 206h23l15-36 19 54 19-39 14 21h97" stroke="#59A39B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="215" y="150" fill="#52757A" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="2">BLOOD PRESSURE</text>
+  <text x="216" y="224" fill="#214457" font-family="Arial,sans-serif" font-size="15" font-weight="700">120 / 80</text>
+  <circle cx="235" cy="288" r="15" fill="#83C0B5"/>
+  <path d="M235 280v16m-8-8h16" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <text x="260" y="294" fill="#E7F2F1" font-family="Arial,sans-serif" font-size="17" font-weight="600">Health monitoring</text>
+  <path d="M476 107c-18 25-27 40-27 55 0 16 12 28 27 28s27-12 27-28c0-15-9-30-27-55Z" fill="#75B4AB"/>
+  <path d="M463 163c2 8 7 12 14 13" stroke="#DDF0EB" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="515" cy="217" r="8" fill="#DCA875"/>
+  <circle cx="111" cy="217" r="7" fill="#6BA8A0"/>
+</svg>
